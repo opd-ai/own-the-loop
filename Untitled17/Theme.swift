@@ -12,6 +12,7 @@ extension Color {
     static let terra = Color(red: 0.780, green: 0.400, blue: 0.290)
     static let terraSoft = Color(red: 0.780, green: 0.400, blue: 0.290).opacity(0.12)
     static let card = Color(red: 1.0, green: 0.988, blue: 0.965)
+    static let sage = Color(red: 0.42, green: 0.55, blue: 0.45)
 }
 
 extension LoopPhase {
@@ -37,5 +38,23 @@ enum FriendlyDate {
             return "Yesterday at \(time)"
         }
         return date.formatted(date: .abbreviated, time: .shortened)
+    }
+}
+
+/// Just the day something happened, said plainly: Today, Yesterday, or the
+/// date itself — no clock, no counting of days.
+enum FriendlyDay {
+    static func string(for date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) {
+            return "Today"
+        }
+        if calendar.isDateInYesterday(date) {
+            return "Yesterday"
+        }
+        let sameYear = calendar.component(.year, from: date) == calendar.component(.year, from: Date())
+        return sameYear
+            ? date.formatted(.dateTime.month(.abbreviated).day())
+            : date.formatted(.dateTime.month(.abbreviated).day().year())
     }
 }

@@ -1,8 +1,50 @@
-# Milq metadata (conversation history, project settings, etc.)
+# Milq metadata
 .milq_meta/
 
-# Build artifacts
+# Local build artifacts
 *_build/
 
-# macOS
+# macOS and Xcode user state
 .DS_Store
+**/xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Build products
+build/
+Build/
+DerivedData/
+*.app/
+*.ipa
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+
+# Swift package and CocoaPods generated state
+.build/
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+Pods/
+
+# Signing identities, profiles, private keys, and local credentials
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+*.cer
+*.crt
+*.der
+*.certSigningRequest
+*.p7b
+*.p7c
+*.p7s
+*.p8
+*.pem
+*.key
+*.private
+*.keychain
+*.keychain-db
+.env
+.env.*

@@ -20,10 +20,7 @@ struct RoutineEditorView: View {
         _draft = State(initialValue: routine)
     }
 
-    static let iconChoices = [
-        "washer", "fork.knife", "arrow.3.trianglepath", "bed.double",
-        "house", "trash", "cart", "leaf", "lightbulb", "drop", "bolt", "bag"
-    ]
+    static let iconChoices = RoutineSymbols.choices
 
     var body: some View {
         Form {
