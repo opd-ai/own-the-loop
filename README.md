@@ -13,7 +13,7 @@ Own the Loop is a calm, local-first iOS app for managing household routines from
 
 ## Requirements
 
-- Xcode 26.4 or later, for the project's iOS 26.0 deployment target.
+- Xcode 26.3 or later, for the project's iOS 26.0 deployment target.
 - iOS 26.0 or later to run the app.
 - Swift 5 language mode.
 - No Swift Package Manager or CocoaPods dependencies are currently configured.

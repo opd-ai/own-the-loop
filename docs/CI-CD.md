@@ -2,7 +2,7 @@
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes and pull requests targeting `main`. It uses a GitHub-hosted `macos-15` runner with Xcode 26.4 selected explicitly. It caches Swift Package Manager checkouts, resolves the project's package dependencies, builds the `Untitled17` scheme for an iOS 26 simulator, and runs its unit and UI test targets. It then boots an available iOS 26 iPhone simulator, installs and launches the app, and saves the launch log and screenshot as the `ios-launch-evidence` workflow artifact. The UI launch test also fails unless the app reaches the foreground.
+`.github/workflows/ci.yml` runs on pushes and pull requests targeting `main`. It uses a GitHub-hosted `macos-15` runner with Xcode 26.3 selected explicitly. It caches Swift Package Manager checkouts, resolves the project's package dependencies, builds the `Untitled17` scheme for an iOS 26 simulator, and runs its unit and UI test targets. It then boots an available iOS 26 iPhone simulator, installs and launches the app, and saves the launch log and screenshot as the `ios-launch-evidence` workflow artifact. The UI launch test also fails unless the app reaches the foreground.
 
 The app currently has no Swift package or CocoaPods dependencies. The app target deploys to iOS 26.0 while the test targets declare iOS 18.5, so the CI and README `xcodebuild` commands explicitly set `IPHONEOS_DEPLOYMENT_TARGET=26.0` to align the test modules with the app. CI does not read or require signing secrets, so pull requests can run without access to secrets.
 
@@ -33,7 +33,7 @@ The `.p12`, profile, and API private key are decoded only on the ephemeral GitHu
 
 ## Setup required before a TestFlight release
 
-1. Ensure GitHub Actions is enabled and that the repository can use GitHub-hosted macOS runners. The workflows pin Xcode 26.4 and require an iOS 26 simulator runtime for CI.
+1. Ensure GitHub Actions is enabled and that the repository can use GitHub-hosted macOS runners. The workflows pin Xcode 26.3 and require an iOS 26 simulator runtime for CI.
 2. In the Apple Developer account, create an Apple Distribution certificate and an App Store distribution profile for `com.organizationName.Untitled17` (or the bundle identifier configured in the project). Export the signing identity with its private key as a password-protected `.p12`.
 3. Create the matching app record in App Store Connect.
 4. Create an App Store Connect API key with upload permissions, then add the eight secrets listed above.

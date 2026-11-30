@@ -1,4 +1,5 @@
 # Milq metadata
+.milq/
 .milq_meta/
 
 # Local build artifacts
